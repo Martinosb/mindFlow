@@ -1,212 +1,149 @@
-# 🧠 MindFlow — Daily Mindfulness & Focus Journal
+<div align="center">
+  
+# 🧠 MindFlow
+**Daily Mindfulness & Focus Journal**
 
-> **CSM 357: Human-Computer Interaction — Final Term Project**  
-> Kwame Nkrumah University of Science and Technology  
-> Department of Computer Science
+A beautifully designed, premium single-screen application for capturing your thoughts. <br>
+Built for the **CSM 357: Human-Computer Interaction** Final Term Project.
 
----
+<br>
 
-## 📋 Project Overview
+[![Python Version](https://img.shields.io/badge/Python-3.8+-blue.svg?style=for-the-badge&logo=python)](https://www.python.org)
+[![Framework](https://img.shields.io/badge/GUI-CustomTkinter-blueviolet.svg?style=for-the-badge&logo=python)](https://github.com/TomSchimansky/CustomTkinter)
+[![License: MIT](https://img.shields.io/badge/License-MIT-success.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-**MindFlow** is a single-screen Python GUI application that allows users to capture, view, and manage their daily thoughts, tasks, and reflections. Built with **CustomTkinter**, the application prioritizes usability, clear interaction design, and thoughtful interface layout — the three core focus areas of this assignment.
-
-Rather than a generic to-do list, MindFlow frames the experience as a **personal focus journal**, encouraging intentional and mindful note-taking — solving a real everyday problem.
-
----
-
-## ✅ How MindFlow Fulfills Every Project Requirement
-
-### 1. Programming Requirement
-
-| Requirement | How It's Fulfilled |
-|---|---|
-| Must be a Python GUI application | ✅ Built entirely in Python 3 |
-| Should solve an everyday problem | ✅ Manages daily thoughts, tasks, and notes — a journaling/note-taking tool |
-| May use any Python GUI framework | ✅ Uses **CustomTkinter** (modern themed wrapper over Tkinter, listed as a recommended library) |
-
-### 2. Application Description — Core Functionality
-
-The assignment requires that, at minimum, the system allows the user to **add an item**, **delete an item**, and **view all items**:
-
-| Required Feature | Implementation in MindFlow |
-|---|---|
-| **Add an item** | Users type a thought into the input field and press the **"＋ Add"** button or hit **Enter**. The thought is added to the journal with an automatic timestamp. |
-| **Delete an item** | Each item card has a **"✕" delete button**. Clicking it opens a **confirmation dialog** (demonstrating User Control & Freedom) before permanently removing the entry. |
-| **View all items** | All captured thoughts are displayed in a **scrollable card list**, ordered newest-first. Each card shows the thought text and the time it was captured. |
-
-### 3. Data Storage
-
-| Requirement | How It's Fulfilled |
-|---|---|
-| No database required | ✅ All items are stored in a **Python list** (`self.items`) while the application is running |
-| Focus on UI, not backend | ✅ No external database, no file I/O — pure in-memory storage |
-
-### 4. Interface Structure — Single Screen
-
-| Requirement | How It's Fulfilled |
-|---|---|
-| Must contain **one single screen** | ✅ The entire application operates on a single window — no page navigation, no popups (except the delete confirmation) |
-| All features accessible from this screen | ✅ Add, delete, view, dark mode toggle, and status information are all visible and reachable from the one screen |
-| Must include an input field | ✅ `CTkEntry` with placeholder text *"What's on your mind?"* |
-| Must include an add button | ✅ `"＋ Add"` button, clearly labeled, positioned next to the input |
-| Must include a list area | ✅ `CTkScrollableFrame` displaying all items as styled cards |
-| Must include a delete button | ✅ Each item card has its own `"✕"` delete button |
-| Layout must be clear and organized | ✅ Clean vertical layout: Header → Input → Items List → Status Bar, with generous whitespace and consistent spacing |
-
-### 5. Mandatory Feature — Dark Mode Toggle
-
-| Requirement | How It's Fulfilled |
-|---|---|
-| Must include a Dark Mode Toggle | ✅ A **CTkSwitch** toggle in the header, always accessible |
-| Must switch between Light Mode and Dark Mode | ✅ Seamlessly switches the entire UI between curated light and dark color palettes |
-| Demonstrates accessibility awareness | ✅ The toggle icon changes contextually (☀️ for light, 🌙 for dark) providing clear visual feedback |
-
-**Light Mode palette:** Warm whites and soft greys (`#F5F5F7` background, `#FFFFFF` cards)  
-**Dark Mode palette:** Deep blues and dark greys (`#0D0D11` background, `#1C1C1E` cards)
+<br>
+</div>
 
 ---
 
-## 🎯 HCI Principles Applied (7 Principles — Exceeds the 5 Minimum)
+## 🌟 The Vision
 
-The assignment requires the interface to clearly demonstrate **at least five HCI principles**. MindFlow demonstrates **seven**:
+MindFlow isn't just another to-do list. It's a **personal focus journal** designed to encourage intentional and mindful note-taking. 
 
-### Principle 1: Visibility of System Status
-
-> *"The system should always keep users informed about what is going on."*
-
-- **Toast notifications** appear for every user action:
-  - `"✓ Thought captured!"` — when an item is added
-  - `"✕ Entry removed"` — when an item is deleted
-  - `"⚠ This thought is already noted!"` — when a duplicate is attempted
-- **Live item count badge** next to "Your Thoughts" heading updates in real-time
-- **Status bar** at the bottom displays a contextual message:
-  - `"✨ Your journal is empty — start capturing thoughts!"` — when empty
-  - `"🧠 3 thoughts captured"` — when items exist
-
-### Principle 2: Consistency & Standards
-
-> *"Users should not have to wonder whether different words, situations, or actions mean the same thing."*
-
-- **Uniform button styling** — all buttons share the same corner radius, font, and sizing
-- **Consistent color palette** — primary accent color (`#6C63FF`) used throughout for interactive elements
-- **Standard iconography** — universally recognized symbols: `＋` for add, `✕` for delete, `☀️`/`🌙` for theme toggle
-- **Consistent card design** — every item renders identically with bullet, text, timestamp, and delete button
-
-### Principle 3: Error Prevention
-
-> *"Even better than good error messages is a careful design which prevents a problem from occurring."*
-
-- **Add button is disabled** when the input field is empty — users physically cannot add a blank entry
-- **Whitespace trimming** — leading/trailing spaces are stripped before processing
-- **Duplicate detection** — if a thought with the same text already exists, a warning toast appears and the item is not added
-- The button state updates dynamically with every keystroke via the `_on_key_release` handler
-
-### Principle 4: Recognition Rather Than Recall
-
-> *"Minimize the user's memory load by making objects, actions, and options visible."*
-
-- **Single-screen design** — all features are visible at once, no hidden menus or navigation
-- **Placeholder text** in the input field: `"What's on your mind?"` — users immediately know what to type
-- **Clear, descriptive labels** — `"＋ Add"`, `"Your Thoughts"`, `"MindFlow"` — no ambiguous icons without text
-- **Contextual empty state** — when the journal is empty, an encouraging message with instructions is shown
-
-### Principle 5: User Control & Freedom
-
-> *"Users often choose system functions by mistake and need a clearly marked 'emergency exit'."*
-
-- **Confirmation dialog before deletion** — clicking the delete button does not immediately remove the item; instead, a dialog asks the user to type `"yes"` to confirm
-- **Cancel option** — dismissing the dialog or typing anything other than "yes" cancels the deletion with a `"Deletion cancelled"` toast
-- **Dark mode is always reversible** — the toggle switch can be flipped back at any time
-
-### Principle 6: Aesthetic & Minimalist Design
-
-> *"Interfaces should not contain information which is irrelevant or rarely needed."*
-
-- **Clean vertical layout** — no sidebar, no tabs, no unnecessary navigation
-- **Generous whitespace** — 24px padding on the main container, consistent inner spacing
-- **Curated color palette** — harmonious, non-distracting colors (not default system colors)
-- **Only essential elements** — every visible element serves a purpose: header (branding + theme), input (add), list (view), status (feedback)
-- **Rounded corners** (`corner_radius=12-16`) on all card elements for a modern, approachable feel
-
-### Principle 7: Clear Feedback
-
-> *"The system should provide appropriate feedback within reasonable time."*
-
-- **Hover effects on item cards** — cards change background color on mouse hover, indicating interactivity
-- **Hover effects on buttons** — delete and add buttons visually respond to mouse proximity
-- **Toast notifications with contextual icons** — ✓ for success (green), ✕ for deletion (red), ⚠ for warnings (orange)
-- **Auto-dismiss toasts** — notifications fade away after 2.2 seconds, keeping the interface clean
-- **Input focus** — the entry field is automatically focused when the app launches
+By applying core principles of Human-Computer Interaction (HCI), MindFlow delivers a premium, distraction-free experience that solves the everyday problem of cognitive overload.
 
 ---
 
-## 🏗️ Application Structure
+## ✨ Features
 
-```
-mindflow.py (single file)
-│
-├── COLORS dict          — Light/Dark theme color palettes
-├── ToastNotification    — Auto-dismissing overlay notification widget
-├── ItemCard             — Individual thought card with hover effects
-└── MindFlowApp          — Main application class
-    ├── _build_header()        → App title, icon, dark mode toggle
-    ├── _build_input_section() → Entry field + Add button
-    ├── _build_items_section() → Scrollable card list + empty state
-    ├── _build_status_bar()    → Live item counter
-    ├── _add_item()            → Core add logic with validation
-    ├── _delete_item()         → Delete with confirmation dialog
-    ├── _toggle_dark_mode()    → Theme switching
-    └── _show_toast()          → Notification system
-```
+- 📝 **Frictionless Capture** – Add thoughts instantly with a clean, focused input field.
+- 🌓 **Ambient Dark Mode** – Seamlessly toggle between curated Light and Dark themes.
+- 🕒 **Timeline View** – Thoughts are organized chronologically with timestamps.
+- 🔔 **Smart Notifications** – Auto-dismissing toast messages provide subtle, clear feedback.
+- 🛡️ **Error Prevention** – Built-in safeguards against duplicate entries and empty inputs.
+- 🗑️ **Safe Deletion** – Confirmation dialogs prevent accidental data loss.
 
 ---
 
-## 🚀 How to Run
+## 🎯 HCI Principles in Action
 
-### 1. Install Python (if not already installed)
-Ensure you have Python 3.8 or newer installed on your system.
+The cornerstone of MindFlow is its adherence to **seven core HCI principles** (exceeding the project requirement of five). 
 
-### 2. Install Dependencies
-MindFlow uses the `customtkinter` library for its modern user interface. You need to install it before running the app.
+<details open>
+<summary><b>1. Visibility of System Status</b></summary>
+<br>
+The system always keeps users informed. Toast notifications (`"✓ Thought captured!"`, `"✕ Entry removed"`) provide immediate feedback. A live badge and a dynamic status bar at the bottom display exactly how many thoughts are currently captured.
+</details>
 
-Open your terminal or command prompt and run:
-```bash
-pip install customtkinter
-```
-*(Note: On some Linux distributions, you may need to run `pip install --break-system-packages customtkinter` if you encounter a PEP 668 error).*
+<details open>
+<summary><b>2. Consistency & Standards</b></summary>
+<br>
+MindFlow uses a uniform design language. Buttons share the same corner radius, font, and sizing. A primary accent color (`#6C63FF`) indicates interactivity, and universally recognized standard iconography (`＋`, `✕`, `☀️`, `🌙`) is used throughout.
+</details>
 
-### 3. Run the Application
-Navigate to the directory containing the file and run it:
+<details open>
+<summary><b>3. Error Prevention</b></summary>
+<br>
+Careful design prevents problems before they occur. The **"Add"** button is dynamically disabled when the input is empty. The system trims whitespace and actively detects duplicate entries, warning the user rather than cluttering the journal.
+</details>
 
-**On Windows:**
+<details open>
+<summary><b>4. Recognition Rather Than Recall</b></summary>
+<br>
+Everything the user needs is visible at a glance on a **single screen**. The placeholder text (`"What's on your mind?"`) tells the user exactly what to do. Clear, descriptive labels are used instead of ambiguous icons.
+</details>
+
+<details open>
+<summary><b>5. User Control & Freedom</b></summary>
+<br>
+Mistakes happen, so MindFlow provides a clearly marked emergency exit. Deleting an item triggers a **confirmation dialog**, allowing users to cancel the action effortlessly.
+</details>
+
+<details open>
+<summary><b>6. Aesthetic & Minimalist Design</b></summary>
+<br>
+The interface contains zero irrelevant information. It features a clean vertical layout, generous whitespace, and a curated color palette harmonious to the eye. Every visible element serves a distinct purpose.
+</details>
+
+<details open>
+<summary><b>7. Clear Feedback</b></summary>
+<br>
+Interactive elements physically respond to the user. Item cards subtly change color on hover. Action buttons respond to mouse proximity. Toast notifications use contextual icons (`✓`, `✕`, `⚠`) and auto-dismiss to keep the interface clean.
+</details>
+
+---
+
+## 🛠️ Technical Implementation
+
+### System Architecture
+MindFlow is built as a single-file application (`mindflow.py`) ensuring maximum portability and straightforward execution. 
+
+### Data Storage
+Adhering to the project requirement to focus on UI rather than backend complexity, MindFlow utilizes **in-memory storage**. Data is securely managed within a Python list (`self.items`) during the application's runtime.
+
+### Project Requirements Checklist
+- [x] Python GUI application
+- [x] Solves an everyday problem (Mindful Note-taking)
+- [x] Single-screen interface
+- [x] Add, Delete, and View functionality
+- [x] Mandatory **Dark Mode Toggle**
+- [x] Demonstrates 5+ HCI Principles
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Python 3.8 or newer
+
+### Installation
+
+1. **Clone or Download** this repository.
+2. **Install the required UI framework:**
+   ```bash
+   pip install customtkinter
+   ```
+   *(Note for Linux users: You may need to use `pip install --break-system-packages customtkinter` if you encounter a PEP 668 warning).*
+
+### Running the App
+
+Navigate to the project directory in your terminal and run:
+
+**Windows:**
 ```cmd
 python mindflow.py
 ```
 
-**On macOS/Linux:**
+**macOS / Linux:**
 ```bash
 python3 mindflow.py
 ```
 
 ---
 
-## 📦 Submission Contents
+## 📹 Demo Video Guidelines
 
-| Item | File | Status |
-|---|---|---|
-| Python Source Code | `mindflow.py` | ✅ Complete — runs without errors |
-| Demo Video (1 min max) | *To be recorded* | 📹 Face + voice-over required |
+For the final submission, ensure your 1-minute demo video covers the following flow:
+
+1. **Launch & Empty State:** Show the initial clean interface.
+2. **Capture Thoughts:** Add 2 to 3 thoughts; point out the toast notifications and the live counter.
+3. **Error Prevention:** Attempt to add an empty thought and a duplicate thought to demonstrate the safeguards.
+4. **User Control:** Click delete, show the confirmation dialog, and safely remove the item.
+5. **Theme Switching:** Toggle between Light and Dark mode.
+6. **HCI Summary:** Briefly voice over the HCI principles demonstrated (Visibility, Consistency, Error Prevention, etc.).
 
 ---
-
-## 📝 Notes for Demo Video
-
-When recording the 1-minute video, demonstrate the following in order:
-
-1. **Launch the app** — show the clean initial interface with the empty state message
-2. **Add 2-3 thoughts** — type and press Enter or click Add; point out the toast notifications and the count updating
-3. **Try an empty input** — show the Add button is disabled (Error Prevention)
-4. **Try a duplicate** — show the warning toast (Error Prevention)
-5. **Delete an item** — click ✕, show the confirmation dialog, confirm deletion
-6. **Toggle Dark Mode** — switch to dark mode, then back to light
-7. **Briefly name the HCI principles** — "This app demonstrates Visibility of System Status through toast notifications, Error Prevention through the disabled button, Consistency through uniform styling..." etc.
+<div align="center">
+<i>Built with focus for Kwame Nkrumah University of Science and Technology</i>
+</div>
